@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funciones de {{ pelicula.titulo }} - Cine Perú JRF</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 1rem 2rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav {
+            margin-top: 1rem;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 1.5rem;
+        }
+
+        .nav a:hover {
+            color: #feca57;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            color: white;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .funciones-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .funcion-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .funcion-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .funcion-hora {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .funcion-hora .fecha {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .funcion-hora .hora {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .funcion-info {
+            flex: 1;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 0.8rem;
+            color: #718096;
+            text-transform: uppercase;
+        }
+
+        .info-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .estado {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .estado-DISPONIBLE {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .estado-AGOTADA {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .estado-CANCELADA {
+            background: #e2e8f0;
+            color: #2d3748;
+        }
+
+        .estado-EN_PROGRESO {
+            background: #feebc8;
+            color: #7b341e;
+        }
+
+        .btn-entradas {
+            background: #48bb78;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-entradas:hover {
+            background: #38a169;
+        }
+
+        .btn-entradas.disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #718096, #4a5568);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(45deg, #4a5568, #2d3748);
+        }
+
+        .no-funciones {
+            background: white;
+            padding: 3rem;
+            text-align: center;
+            border-radius: 15px;
+            color: #4a5568;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🎬 Cine Perú JRF</h1>
+        <nav class="nav">
+            <a href="{% url 'pelicula:home' %}">Inicio</a>
+            <a href="{% url 'pelicula:peliculas_list' %}">Películas</a>
+            <a href="{% url 'pelicula:cartelera' %}">Cartelera</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2 class="page-title">🎟️ Funciones Disponibles</h2>
+        <div class="subtitle">
+            Película: <strong>{{ pelicula.titulo }}</strong>
+        </div>
+
+        {% if funciones %}
+        <div class="funciones-grid">
+            {% for funcion in funciones %}
+            <div class="funcion-card">
+                <div class="funcion-hora">
+                    <div class="fecha">{{ funcion.hora|slice:":10" }}</div>
+                    <div class="hora">{{ funcion.hora|slice:"11:16" }}</div>
+                </div>
+
+                <div class="funcion-info">
+                    <div class="info-item">
+                        <div class="info-label">Sala</div>
+                        <div class="info-value">{{ funcion.sala }}</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Precio</div>
+                        <div class="info-value">S/. {{ funcion.precio }}</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Estado</div>
+                        <div class="estado estado-{{ funcion.estado }}">
+                            {{ funcion.estado }}
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        {% if funcion.estado == 'DISPONIBLE' %}
+                            <a href="{% url 'entrada:entradas_list' id_funcion=funcion.id %}" class="btn-entradas">
+                                Ver Entradas
+                            </a>
+                        {% else %}
+                            <span class="btn-entradas disabled">
+                                No Disponible
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-funciones">
+            <h3>🎬 No hay funciones programadas para esta película</h3>
+            <p style="margin-top: 1rem; color: #718096;">Pronto tendremos nuevas funciones disponibles</p>
+        </div>
+        {% endif %}
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="{% url 'pelicula:pelicula_detail' id=pelicula.id %}" class="back-button">
+                ⬅️ Volver a Detalle de Película
+            </a>
+        </div>
+
+        <div style="text-align: center; margin-top: 1rem; color: white;">
+            <p>Total de funciones: {{ total_funciones }}</p>
+        </div>
+    </div>
+
+    <footer class="footer" style="background: rgba(0,0,0,0.9); color: white; text-align: center; padding: 1rem; margin-top: 3rem;">
+        <p>&copy; 2024 Cine Perú JRF - Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snacks de Entrada - Cine Perú JRF</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 1rem 2rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav {
+            margin-top: 1rem;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 1.5rem;
+        }
+
+        .nav a:hover {
+            color: #feca57;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .entrada-header {
+            background: linear-gradient(45deg, #48bb78, #38a169);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .entrada-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .entrada-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .snacks-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .snack-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .snack-item:last-child {
+            border-bottom: none;
+        }
+
+        .snack-info {
+            flex: 2;
+        }
+
+        .snack-nombre {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 0.3rem;
+        }
+
+        .snack-detalles {
+            font-size: 0.9rem;
+            color: #718096;
+        }
+
+        .snack-cantidad {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+
+        .snack-precios {
+            text-align: right;
+            min-width: 150px;
+        }
+
+        .precio-unitario {
+            font-size: 0.9rem;
+            color: #718096;
+        }
+
+        .subtotal {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .total-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 10px;
+            text-align: right;
+        }
+
+        .total-label {
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+
+        .total-amount {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .resumen-compra {
+            background: #f7fafc;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .resumen-item {
+            flex: 1;
+        }
+
+        .resumen-label {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-bottom: 0.3rem;
+        }
+
+        .resumen-valor {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .no-snacks {
+            text-align: center;
+            padding: 3rem;
+            color: #718096;
+        }
+
+        .no-snacks h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #4a5568;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #718096, #4a5568);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            text-align: center;
+            width: 100%;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(45deg, #4a5568, #2d3748);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🎬 Cine Perú JRF</h1>
+        <nav class="nav">
+            <a href="{% url 'pelicula:home' %}">Inicio</a>
+            <a href="{% url 'pelicula:peliculas_list' %}">Películas</a>
+            <a href="{% url 'pelicula:cartelera' %}">Cartelera</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="entrada-header">
+            <h2>🍿 Snacks de la Entrada</h2>
+            <p>Entrada #{{ entrada_id }}</p>
+        </div>
+
+        <div class="snacks-container">
+            {% if snacks %}
+                <div class="resumen-compra">
+                    <div class="resumen-item">
+                        <div class="resumen-label">Productos diferentes</div>
+                        <div class="resumen-valor">{{ cantidad_productos }}</div>
+                    </div>
+                    <div class="resumen-item">
+                        <div class="resumen-label">Items totales</div>
+                        <div class="resumen-valor">{{ total_items }}</div>
+                    </div>
+                    <div class="resumen-item">
+                        <div class="resumen-label">Total snacks</div>
+                        <div class="resumen-valor">S/. {{ total_snacks|floatformat:2 }}</div>
+                    </div>
+                </div>
+
+                {% for snack in snacks %}
+                <div class="snack-item">
+                    <div style="display: flex; align-items: center; flex: 2;">
+                        <div class="snack-cantidad">{{ snack.cantidad }}</div>
+                        <div class="snack-info">
+                            <div class="snack-nombre">{{ snack.producto }}</div>
+                            <div class="snack-detalles">
+                                S/. {{ snack.precio_unitario }} c/u
+                            </div>
+                        </div>
+                    </div>
+                    <div class="snack-precios">
+                        <div class="precio-unitario">
+                            S/. {{ snack.precio_unitario }} × {{ snack.cantidad }}
+                        </div>
+                        <div class="subtotal">
+                            S/. {{ snack.subtotal|floatformat:2 }}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+                <div class="total-section">
+                    <span class="total-label">TOTAL SNACKS:</span>
+                    <span class="total-amount">S/. {{ total_snacks|floatformat:2 }}</span>
+                </div>
+            {% else %}
+                <div class="no-snacks">
+                    <h3>🎬 No se compraron snacks</h3>
+                    <p>Esta entrada no tiene snacks asociados</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <a href="javascript:history.back()" class="back-button">
+            ⬅️ Volver a Entradas
+        </a>
+    </div>
+
+    <footer class="footer" style="background: rgba(0,0,0,0.9); color: white; text-align: center; padding: 1rem; margin-top: 3rem;">
+        <p>&copy; 2024 Cine Perú JRF - Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>

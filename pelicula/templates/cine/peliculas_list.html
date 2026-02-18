@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cine Perú JRF - Todas las Películas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 1rem 2rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav {
+            margin-top: 1rem;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 1.5rem;
+        }
+
+        .nav a:hover {
+            color: #feca57;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .peliculas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .pelicula-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .pelicula-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .pelicula-header {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .pelicula-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            padding-right: 60px;
+        }
+
+        .estado-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .estado-activa {
+            background: #48bb78;
+            color: white;
+        }
+
+        .estado-inactiva {
+            background: #f56565;
+            color: white;
+        }
+
+        .pelicula-body {
+            padding: 1.5rem;
+        }
+
+        .info-item {
+            margin-bottom: 0.8rem;
+            color: #4a5568;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #2d3748;
+            display: inline-block;
+            width: 100px;
+        }
+
+        .clasificacion {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .clasificacion-apt { background: #48bb78; color: white; }
+        .clasificacion-12 { background: #f6ad55; color: white; }
+        .clasificacion-14 { background: #ed8936; color: white; }
+        .clasificacion-18 { background: #f56565; color: white; }
+
+        .pelicula-footer {
+            padding: 1rem 1.5rem;
+            background: #f7fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-detalle {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-detalle:hover {
+            background: #5a67d8;
+        }
+
+        .btn-funciones {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-funciones:hover {
+            background: #38a169;
+        }
+
+        .total-info {
+            text-align: center;
+            color: white;
+            margin-top: 2rem;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🎬 Cine Perú JRF</h1>
+        <nav class="nav">
+            <a href="{% url 'pelicula:home' %}">Inicio</a>
+            <a href="{% url 'pelicula:peliculas_list' %}">Películas</a>
+            <a href="{% url 'pelicula:cartelera' %}">Cartelera</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2 class="page-title">🎪 Todas las Películas</h2>
+
+        <div class="peliculas-grid">
+            {% for pelicula in peliculas %}
+            <div class="pelicula-card">
+                <div class="pelicula-header">
+                    <h3>{{ pelicula.titulo }}</h3>
+                    <span class="estado-badge {% if pelicula.activa %}estado-activa{% else %}estado-inactiva{% endif %}">
+                        {% if pelicula.activa %}EN CARTELERA{% else %}PRÓXIMAMENTE{% endif %}
+                    </span>
+                </div>
+
+                <div class="pelicula-body">
+                    <div class="info-item">
+                        <span class="info-label">Duración:</span>
+                        {{ pelicula.duracion_min }} min
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Género:</span>
+                        {{ pelicula.genero }}
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Clasificación:</span>
+                        <span class="clasificacion
+                            {% if pelicula.clasificacion == 'APT' %}clasificacion-apt
+                            {% elif pelicula.clasificacion == '12+' %}clasificacion-12
+                            {% elif pelicula.clasificacion == '14+' %}clasificacion-14
+                            {% elif pelicula.clasificacion == '18+' %}clasificacion-18
+                            {% endif %}">
+                            {{ pelicula.clasificacion }}
+                        </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Director:</span>
+                        {{ pelicula.director }}
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Estreno:</span>
+                        {{ pelicula.fecha_estreno }}
+                    </div>
+                </div>
+
+                <div class="pelicula-footer">
+                    <a href="{% url 'pelicula:pelicula_detail' id=pelicula.id %}" class="btn btn-detalle">Ver Detalle</a>
+                    <a href="{% url 'funcion:funciones_list' id_pelicula=pelicula.id %}" class="btn btn-funciones">Funciones</a>
+                </div>
+            </div>
+            {% empty %}
+            <p style="color: white; text-align: center; grid-column: 1/-1;">No hay películas disponibles</p>
+            {% endfor %}
+        </div>
+
+        <div class="total-info">
+            <p>Total de películas: {{ total_peliculas }}</p>
+        </div>
+    </div>
+
+    <footer class="footer" style="background: rgba(0,0,0,0.9); color: white; text-align: center; padding: 1rem; margin-top: 3rem;">
+        <p>&copy; 2024 Cine Perú JRF - Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# ignora directorios .idea que crea Pycharm
+.idea
+
+# ignora la carpeta node_modules
+node_modules
+
+# ignora todos los archicvos de texto
+*.txt
+
+# ignora los archivos relacionados a APA keys
+.env
+
+# ignora archivos css
+.css

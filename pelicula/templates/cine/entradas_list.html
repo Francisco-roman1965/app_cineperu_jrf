@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entradas de Función - Cine Perú JRF</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 1rem 2rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav {
+            margin-top: 1rem;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 1.5rem;
+        }
+
+        .nav a:hover {
+            color: #feca57;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .funcion-info-card {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .funcion-info-card h2 {
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .funcion-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .detail-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .detail-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            color: #4a5568;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .stat-number.vendidas { color: #48bb78; }
+        .stat-number.reservadas { color: #ed8936; }
+        .stat-number.recaudado { color: #667eea; }
+
+        .entradas-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr 1.5fr;
+            background: linear-gradient(45deg, #2d3748, #4a5568);
+            color: white;
+            padding: 1rem;
+            font-weight: bold;
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr 1.5fr;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            align-items: center;
+        }
+
+        .table-row:hover {
+            background: #f7fafc;
+        }
+
+        .estado-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-align: center;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .estado-VENDIDA { background: #c6f6d5; color: #22543d; }
+        .estado-RESERVADA { background: #feebc8; color: #7b341e; }
+        .estado-CANCELADA { background: #fed7d7; color: #742a2a; }
+        .estado-UTILIZADA { background: #e2e8f0; color: #2d3748; }
+
+        .btn-ver-snacks {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        .btn-ver-snacks:hover {
+            background: #5a67d8;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #718096, #4a5568);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(45deg, #4a5568, #2d3748);
+        }
+
+        .no-entradas {
+            background: white;
+            padding: 3rem;
+            text-align: center;
+            border-radius: 15px;
+            color: #4a5568;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🎬 Cine Perú JRF</h1>
+        <nav class="nav">
+            <a href="{% url 'pelicula:home' %}">Inicio</a>
+            <a href="{% url 'pelicula:peliculas_list' %}">Películas</a>
+            <a href="{% url 'pelicula:cartelera' %}">Cartelera</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="funcion-info-card">
+            <h2>🎫 Entradas de la Función</h2>
+            <div class="funcion-details">
+                <div class="detail-item">
+                    <div class="detail-label">Película</div>
+                    <div class="detail-value">{{ funcion.pelicula_id|default:"Dune: Parte Dos" }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Fecha y Hora</div>
+                    <div class="detail-value">{{ funcion.hora }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Sala</div>
+                    <div class="detail-value">{{ funcion.sala }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Precio</div>
+                    <div class="detail-value">S/. {{ funcion.precio }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Total Entradas</h3>
+                <div class="stat-number">{{ total_entradas }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Vendidas</h3>
+                <div class="stat-number vendidas">{{ total_vendidas }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Reservadas</h3>
+                <div class="stat-number reservadas">{{ total_reservadas }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Recaudado</h3>
+                <div class="stat-number recaudado">S/. {{ total_recaudado|floatformat:2 }}</div>
+            </div>
+        </div>
+
+        {% if entradas %}
+        <div class="entradas-table">
+            <div class="table-header">
+                <div>Código</div>
+                <div>Asiento</div>
+                <div>Precio</div>
+                <div>Estado</div>
+                <div>Acciones</div>
+            </div>
+
+            {% for entrada in entradas %}
+            <div class="table-row">
+                <div><strong>{{ entrada.codigo }}</strong></div>
+                <div>{{ entrada.asiento }}</div>
+                <div>S/. {{ entrada.precio }}</div>
+                <div>
+                    <span class="estado-badge estado-{{ entrada.estado }}">
+                        {{ entrada.estado }}
+                    </span>
+                </div>
+                <div>
+                    {% if entrada.estado == 'VENDIDA' or entrada.estado == 'UTILIZADA' %}
+                        <a href="{% url 'snack:snacks_list' id_entrada=entrada.id %}" class="btn-ver-snacks">
+                            🍿 Ver Snacks
+                        </a>
+                    {% else %}
+                        <span style="color: #a0aec0;">No disponible</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-entradas">
+            <h3>🎟️ No hay entradas registradas para esta función</h3>
+            <p style="margin-top: 1rem;">Las entradas aparecerán aquí cuando se realicen ventas</p>
+        </div>
+        {% endif %}
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="{% url 'funcion:funciones_list' id_pelicula=funcion.pelicula_id|default:1 %}" class="back-button">
+                ⬅️ Volver a Funciones
+            </a>
+        </div>
+    </div>
+
+    <footer class="footer" style="background: rgba(0,0,0,0.9); color: white; text-align: center; padding: 1rem; margin-top: 3rem;">
+        <p>&copy; 2024 Cine Perú JRF - Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>

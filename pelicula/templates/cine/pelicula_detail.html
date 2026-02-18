@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ pelicula.titulo }} - Cine Perú JRF</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 1rem 2rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav {
+            margin-top: 1rem;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 1.5rem;
+        }
+
+        .nav a:hover {
+            color: #feca57;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .detail-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .detail-header {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .detail-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .estado-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .estado-activa {
+            background: #48bb78;
+            color: white;
+        }
+
+        .estado-inactiva {
+            background: #f56565;
+            color: white;
+        }
+
+        .detail-body {
+            padding: 2rem;
+        }
+
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 0.9rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .clasificacion {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .clasificacion-apt { background: #48bb78; color: white; }
+        .clasificacion-12 { background: #f6ad55; color: white; }
+        .clasificacion-14 { background: #ed8936; color: white; }
+        .clasificacion-18 { background: #f56565; color: white; }
+
+        .description-box {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .description-box h3 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .description-box p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            flex: 1;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-funciones {
+            background: linear-gradient(45deg, #48bb78, #38a169);
+            color: white;
+        }
+
+        .btn-volver {
+            background: linear-gradient(45deg, #718096, #4a5568);
+            color: white;
+        }
+
+        .btn-cartelera {
+            background: linear-gradient(45deg, #667eea, #5a67d8);
+            color: white;
+        }
+
+        .sinopsis {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f7fafc;
+            border-radius: 10px;
+        }
+
+        .sinopsis h3 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .sinopsis p {
+            color: #4a5568;
+            line-height: 1.6;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🎬 Cine Perú JRF</h1>
+        <nav class="nav">
+            <a href="{% url 'pelicula:home' %}">Inicio</a>
+            <a href="{% url 'pelicula:peliculas_list' %}">Películas</a>
+            <a href="{% url 'pelicula:cartelera' %}">Cartelera</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="detail-card">
+            <div class="detail-header">
+                <h2>{{ pelicula.titulo }}</h2>
+                <span class="estado-badge {% if pelicula.activa %}estado-activa{% else %}estado-inactiva{% endif %}">
+                    {% if pelicula.activa %}🎫 EN CARTELERA{% else %}⏳ PRÓXIMAMENTE{% endif %}
+                </span>
+            </div>
+
+            <div class="detail-body">
+                <div class="info-section">
+                    <div class="info-item">
+                        <div class="info-label">Duración</div>
+                        <div class="info-value">{{ pelicula.duracion_min }} min</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Género</div>
+                        <div class="info-value">{{ pelicula.genero }}</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Clasificación</div>
+                        <div class="info-value">
+                            <span class="clasificacion
+                                {% if pelicula.clasificacion == 'APT' %}clasificacion-apt
+                                {% elif pelicula.clasificacion == '12+' %}clasificacion-12
+                                {% elif pelicula.clasificacion == '14+' %}clasificacion-14
+                                {% elif pelicula.clasificacion == '18+' %}clasificacion-18
+                                {% endif %}">
+                                {{ pelicula.clasificacion }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Estreno</div>
+                        <div class="info-value">{{ pelicula.fecha_estreno }}</div>
+                    </div>
+                </div>
+
+                <div class="description-box">
+                    <h3>📽️ Director</h3>
+                    <p>{{ pelicula.director }}</p>
+                </div>
+
+                <div class="sinopsis">
+                    <h3>📝 Sinopsis</h3>
+                    <p>
+                        {% if pelicula.id == 1 %}
+                            Paul Atreides se une a Chani y los Fremen mientras busca venganza contra los conspiradores que destruyeron a su familia. Enfrentando una elección entre el amor y el destino del universo, debe esforzarse por prevenir un terrible futuro.
+                        {% elif pelicula.id == 2 %}
+                            Po debe enfrentar un nuevo desafío mientras entrena a una nueva generación de guerreros kung fu, incluyendo a una misteriosa zorra llamada Zhen.
+                        {% elif pelicula.id == 3 %}
+                            La increíble historia y evolución de Bella Baxter, una joven revivida por el brillante y poco ortodoxo científico Dr. Godwin Baxter.
+                        {% else %}
+                            Disfruta de esta increíble película en la mejor calidad de sonido e imagen. Una historia que te mantendrá al borde de tu asiento desde el primer minuto hasta el emocionante final.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="{% url 'funcion:funciones_list' id_pelicula=pelicula.id %}" class="btn btn-funciones">🎟️ Ver Funciones</a>
+                    <a href="{% url 'pelicula:peliculas_list' %}" class="btn btn-volver">⬅️ Volver al Listado</a>
+                    <a href="{% url 'pelicula:cartelera' %}" class="btn btn-cartelera">🎪 Ver Cartelera</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer" style="background: rgba(0,0,0,0.9); color: white; text-align: center; padding: 1rem; margin-top: 3rem;">
+        <p>&copy; 2024 Cine Perú JRF - Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>
